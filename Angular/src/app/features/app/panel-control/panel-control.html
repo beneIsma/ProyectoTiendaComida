@@ -1,0 +1,60 @@
+<div class="container">
+
+    <div class="mb-3 mt-5">
+        <h3 class="h4">Valor
+            seleccionado: {{ ultimoValorSeleccionado() ? ultimoValorSeleccionado() : 'No se ha seleccionado nada' }}</h3>
+    </div>
+
+    <div class="w-100 overflow-auto" style="height: 100%">
+        <table class="table table-responsive table-striped table-hover">
+            <thead>
+            <tr>
+                <th scope="col">ID</th>
+                <th scope="col">imagen</th>
+                <th scope="col">Nombre</th>
+                <th scope="col">Precio</th>
+                <th scope="col">Categoría</th>
+                <th scope="col">Descripción</th>
+                <th scope="col">Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+
+                @for (producto of productos(); track producto.id) {
+                    <tr>
+                        <th scope="row" class="align-middle">{{ producto.id }}</th>
+                        <td class="align-middle">
+                            <img style="width: 100px" [src]="producto.imagen" alt="{{ producto.nombre }}">
+                        </td>
+                        <td class="align-middle">{{ producto.nombre }}</td>
+                        <td class="align-middle">{{ producto.precio }}€</td>
+                        <td class="align-middle">{{ producto.nombre_categoria }}</td>
+                        <td class="align-middle">{{ producto.descripcion }}</td>
+                        <td class="align-middle d-flex gap-2 flex-column py-4">
+                            <button type="button" class="btn btn-info text-white"
+                                    (click)="toggleModal(producto.nombre)">Editar
+                            </button>
+                            <button type="button" class="btn btn-danger text-white">Eliminar</button>
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+
+<button
+        type="button" (click)="toggleModal()"
+        class="btn-add btn btn-info p-0 rounded-circle d-flex align-items-center justify-content-center">
+    <i class="bi bi-plus-lg d-flex align-items-center justify-content-center text-white fs-5"></i>
+</button>
+
+@if (openModal()) {
+    <app-add-product
+            (ultimoValorFn)="cambiarNombre($event)"
+            (closeModal)="toggleModal()"
+            [nombreProducto]="nombreProductoPadre()"></app-add-product>
+}

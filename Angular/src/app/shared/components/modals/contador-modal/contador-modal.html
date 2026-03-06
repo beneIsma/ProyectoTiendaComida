@@ -1,0 +1,19 @@
+<app-base-modal
+        titulo="Incrementador" (cerrarModal)="cerrarContadorFn()"
+        tipoPantalla="md" >
+
+    <div modalBody>
+        <div class="d-flex align-items-center flex-row justify-content-evenly">
+            <button type="button" class="btn btn-primary rounded-circle" (click)="decrementar()">
+                <i class="bi bi-dash-lg text-white"></i>
+            </button>
+
+            <span class="fs-2">{{ contadorN() }}</span>
+
+            <button type="button" class="btn btn-primary rounded-circle" (click)="incrementar()">
+                <i class="bi bi-plus-lg text-white"></i>
+            </button>
+        </div>
+    </div>
+
+</app-base-modal>

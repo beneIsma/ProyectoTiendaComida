@@ -1,0 +1,72 @@
+<div class="modal-container">
+
+    <div class="content">
+
+        <form [formGroup]="productoForm" class="info rounded-3 m-auto my-5 position-relative"
+              enctype="multipart/form-data"
+              (ngSubmit)="crearProducto()">
+
+            <button type="button" (click)="closeModal.emit()"
+                    class="close-modal btn rounded-circle p-0 d-flex align-items-center justify-content-center">
+                <i class="bi bi-x-lg d-flex text-primary align-items-center justify-content-center fs-5"></i>
+            </button>
+
+            <div class="mb-3">
+                <h2 class="h4 pb-3 m-0 text-center border-bottom border-primary-subtle">
+                    Añadir producto {{nombreProducto()}}
+                </h2>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input type="text" class="form-control" id="productoEscrito" placeholder="Perrito caliente" (input)="cambiarValorEscrito($event)">
+                <label for="productoEscrito">Quiero que me aparezca escrito en la ventana principal</label>
+                <div class="form-text alert alert-info py-2 text-center mt-3">
+                    Este input no afecta en la creación de productos
+                </div>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input type="text" class="form-control" id="nombreProducto" placeholder="Perrito caliente"
+                       formControlName="nombre">
+                <label for="nombreProducto">Nombre</label>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input type="text" class="form-control" id="precioProducto" placeholder="3.47" formControlName="precio">
+                <label for="precioProducto">Precio</label>
+            </div>
+
+            <div class="form-floating mb-3">
+                <select class="form-select" formControlName="categoria">
+                    <option selected>Seleccione una categoría</option>
+                    @for (c of categorias(); track c.slug) {
+                        <option value="{{c.slug}}">{{ c.nombre }}</option>
+                    }
+                </select>
+                <label for="floatingInput">Categoría</label>
+            </div>
+
+            <div class="form-floating mb-3">
+                <textarea class="form-control" id="description" placeholder="Descripción..."
+                          formControlName="descripcion"></textarea>
+                <label for="description">Descripción</label>
+            </div>
+
+            <div class="form-floating mb-4">
+                <input type="file" class="form-control" id="imagenProducto" (change)="asignarImagen($event)">
+                <label for="imagenProducto">Imagen del producto</label>
+            </div>
+
+            <div class="">
+                <button
+                        type="submit"
+                        class="btn btn-primary text-white d-block w-100 rounded-pill py-2"
+                        [disabled]="productoForm.invalid || !imagenSeleccionada">
+                    Añadir producto
+                </button>
+            </div>
+        </form>
+
+    </div>
+
+</div>

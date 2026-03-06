@@ -1,0 +1,82 @@
+.carrito {
+  width: 75%;
+  max-width: 400px;
+  height: 100dvh;
+  position: fixed;
+  background-color: #FFF;
+  right: 0;
+  bottom: 0;
+  top: 0;
+  z-index: 999;
+
+  .close-modal {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+
+    .items {
+      flex: 1;
+      overflow: auto;
+    }
+
+    .item:not(:last-of-type) {
+      margin-bottom: 25px;
+    }
+  }
+}
+
+.container-custom {
+  position: fixed;
+  width: 100%;
+  height: 100dvh;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 999;
+
+  .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.75);
+  }
+}
+
+.item {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 20px;
+
+  .img-container {
+    width: 80px;
+    height: 70px;
+    position: relative;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .content-item {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    grid-gap: 20px;
+  }
+}

@@ -1,0 +1,43 @@
+<div class="base-container-modal slide-in active">
+
+    <div class="overflow-auto w-100 h-100">
+        <div class="content-modal rounded-4 {{tipoPantalla()}}">
+
+            <div class="header mb-3 border-bottom pb-3 border-primary-subtle">
+                <h2 class="h5 mb-0 text-truncate">
+                    {{ titulo() }}
+                </h2>
+                <button type="button" class="btn btn-outline-primary" (click)="cerrarModal.emit()">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+
+            <div class="body mb-3 position-relative">
+                <ng-content select="[modalBody]">
+
+                </ng-content>
+            </div>
+
+            <div class="footer d-flex flex-wrap gap-3" [ngClass]="tieneBoton() ? 'justify-content-between' : 'justify-content-center'"
+            >
+                <button type="button"
+                        (click)="cerrarModal.emit()"
+                        class="btn btn-outline-warning position-relative order-sm-0 order-1">
+                    Cerrar
+                </button>
+
+                @if (tieneBoton()) {
+                    <button type="button"
+                            (click)="confirm.emit()"
+                            class="btn btn-warning text-white position-relative order-sm-1 order-0">
+                        <ng-content select="[buttonFooter]"></ng-content>
+                    </button>
+                }
+
+            </div>
+
+        </div>
+    </div>
+
+    <div class="overlay" (click)="cerrarModal.emit()"></div>
+</div>

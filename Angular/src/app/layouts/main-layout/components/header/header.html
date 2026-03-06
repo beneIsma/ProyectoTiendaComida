@@ -1,0 +1,81 @@
+<div class="border-bottom py-2 px-3 position-sticky top-0 z-3 bg-white" id="container-header">
+    <div class="container-custom">
+
+        <div class="d-flex flex-row gap-3 flex-nowrap align-items-center">
+            <i class="bi bi-headphones fs-5 ocultar"></i>
+            <p class="small text-muted m-0 ocultar">
+                Llámanos de forma gratuita:
+            </p>
+            <a rel="nofollow noopener" class="text-primary small d-block fw-bold ocultar2">+34 666 12 34 56</a>
+        </div>
+
+        <div class="ocultar">
+            <p class="m-0 text-muted small">
+                Envíos gratis en pedidos <span class="fw-bold">€50+</span>
+            </p>
+        </div>
+
+        <div class="d-flex gap-3 align-items-center justify-content-around">
+            <button type="button" (click)="toggleMoneda()"
+                    class="btn btn-sm d-flex flex-row flex-nowrap align-items-center gap-2">
+                <i class="bi bi-currency-dollar fs-5"></i>
+                <span class="ocultar">EUR</span>
+                <i class="bi bi-chevron-down"></i>
+            </button>
+
+            <button type="button" class="btn btn-sm d-flex flex-row flex-nowrap align-items-center gap-2">
+                <i class="bi bi-translate fs-5"></i>
+                <span class="ocultar">Español</span>
+                <i class="bi bi-chevron-down"></i>
+            </button>
+
+            <button type="button"
+                    class="btn btn-sm d-flex flex-row flex-nowrap align-items-center gap-2"
+                    (click)="cartOutput.emit()">
+                <i class="bi bi-cart-plus fs-5"></i>
+                <span class="ocultar">Carrito</span>
+            </button>
+
+            @if (isLoggedIn()) {
+                <div class="position-relative">
+                    <button type="button"
+                            (click)="toggleInfoMenu()"
+                            class="btn btn-sm d-flex flex-row flex-nowrap align-items-center gap-2">
+                        <i class="bi bi-person fs-5"></i>
+                        <span class=>{{ nombreDeUsuario() }} {{contadorN()}}</span>
+                        <i class="bi bi-chevron-down"></i>
+                    </button>
+                    @if (openInfoMenu()) {
+                        <div appClickOutside
+                             (clickFuera)="toggleInfoMenu()"
+                             class="info bg-white shadow-sm border rounded-4 px-3 py-3 z-2">
+                            <h2 class="fs-6 border-bottom text-center pb-2">Opciones</h2>
+                            <button type="button" class="btn btn-sm" routerLink="/app">Panel de control</button>
+                            <button type="button" class="btn btn-sm" (click)="cerrarSesion()">Cerrar sesión</button>
+                        </div>
+                    }
+                </div>
+            } @else {
+                <button type="button"
+                        (click)="toggleLogin()"
+                        class="btn btn-sm d-flex flex-row flex-nowrap align-items-center gap-2">
+                    <i class="bi bi-person fs-5"></i>
+                    <span class="ocultar">Iniciar sesión</span>
+                    <i class="bi bi-chevron-down"></i>
+                </button>
+            }
+        </div>
+
+
+    </div>
+</div>
+
+@if (openLogin()) {
+    <app-login (fnToggleLoginHeader)="toggleLogin()"></app-login>
+}
+
+
+@if (openMoneda()) {
+    <app-moneda (openMonedaDesdeHeader)="toggleMoneda()"></app-moneda>
+}
+

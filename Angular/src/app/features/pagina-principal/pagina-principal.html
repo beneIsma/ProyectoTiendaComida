@@ -1,0 +1,68 @@
+<div class="container-custom position-relative py-5">
+
+    <div class="top-bar">
+        <h2 class="border-bottom border-dark-subtle pb-3">Tienda de comida: {{contadorN()}}</h2>
+    </div>
+
+    <div class="banner rounded-4 mt-5 position-relative overflow-hidden">
+        
+        <div class="content">
+            <div>
+                <img src="/tv.png" alt="">
+            </div>
+            <div>
+                <h1 class="text-white">Bienvenid{{'@'}} a nuestra tienda online de dispositivos y comida</h1>
+            </div>
+        </div>
+        
+        <img class="banner-img" src="/banner-1.jpg" alt="">
+    </div>
+
+    <div class="my-5 categories">
+        @for (categoria of categorias(); track categoria.slug) {
+            <button
+                    class="btn"
+                    [ngClass]="categoria.slug === optCategoria ? 'btn-primary': 'btn-outline-primary'"
+                    (click)="changeCategory(categoria.slug)">
+                {{ categoria.nombre }}
+            </button>
+        }
+    </div>
+
+    <div class="productos mt-5">
+
+        @for (producto of productos(); track producto.slug_producto) {
+            <div
+                    [ngClass]="optCategoria !== 'todos' && optCategoria !== producto.slug_categoria ? 'd-none' : ''"
+                    class="item position-relative overflow-hidden">
+                <div class="buy-items flex-column align-items-center justify-content-center gap-2">
+                    <button type="button"
+                            class="btn rounded-circle p-0 d-flex align-items-center justify-content-center"
+                            (click)="addCarrito(producto.nombre)">
+                        <i class="bi bi-cart-plus"></i>
+                    </button>
+                    <button type="button"
+                            class="btn rounded-circle p-0 d-flex align-items-center justify-content-center">
+                        <i class="bi bi-heart"></i>
+                    </button>
+                </div>
+                <div class="img-container border rounded-3 mb-3">
+                    <img [src]="producto.imagen" alt="{{producto.nombre}}">
+                </div>
+                <p class="text-muted small mb-2">
+                    {{ producto.nombre_categoria }}
+                </p>
+                <h2 class="h6 mb-3 text-primary">
+                    {{ producto.nombre }}
+                </h2>
+                <p class="m-0 fw-bolder h3">
+                    <span>{{ producto.precio }}</span> €
+                </p>
+            </div>
+        }
+
+
+    </div>
+
+</div>
+

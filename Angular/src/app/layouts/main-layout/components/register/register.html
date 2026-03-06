@@ -1,0 +1,177 @@
+<form [formGroup]="registerForm" class="info py-4 px-4 bg-white rounded-3 shadow-sm position-relative"
+      (ngSubmit)="registrarme()">
+    <button type="button" class="btn btn-danger close-btn" (click)="fnToggleLoginHeader.emit()">
+        <i class="bi bi-x-lg text-white"></i>
+    </button>
+
+    <div class="d-flex flex-row flex-nowrap align-items-center justify-content-around gap-3 mb-4">
+        <button type="button" class="btn btn-outline-primary" (click)="cambiarForm.emit(true)">
+            Iniciar sesión
+        </button>
+        <button type="button" class="btn btn-primary text-white">
+            Registrarme
+        </button>
+    </div>
+
+    <div class="mb-3">
+        <h2 class="h4 mb-0 pb-3 border-bottom text-center">Registrarme</h2>
+    </div>
+
+    <div class="content-scroll">
+        <div class="mb-3 form-floating">
+            <input
+                    formControlName="email"
+                    type="text" id="emailRegister"
+                    class="form-control"
+                    [ngClass]="[
+                    registerForm.get('email')?.touched && registerForm.get('email')?.errors ? 'is-invalid': '',
+                    registerForm.get('email')?.touched && !registerForm.get('email')?.errors ? 'is-valid': '',
+                    ]"
+                    placeholder="...@example.com">
+            <label class="form-label" for="emailRegister">Correo electrónico</label>
+            @if (registerForm.get("email")?.touched) {
+                @if (registerForm.get("email")?.errors?.['required']) {
+                    <div class="form-text text-end text-danger">El campo es obligatorio</div>
+                }
+                @if (registerForm.get("email")?.errors?.['email']) {
+                    <div class="form-text text-end text-danger">Correo no válido</div>
+                }
+                @if (registerForm.get("email")?.errors?.['extension']) {
+                    <div class="form-text text-end text-danger">Solo aceptamos gmail y hotmail</div>
+                }
+                @if (registerForm.get("email")?.errors?.['customEmail']) {
+                    <div class="form-text text-end text-danger">Correo no válido</div>
+                }
+            }
+        </div>
+
+
+        <div class="mb-3 form-floating">
+            <input formControlName="password1" type="password" id="password1Registro"
+                   class="form-control"
+                   placeholder="******"
+                   [ngClass]="[
+                    registerForm.get('password1')?.touched && registerForm.get('password1')?.errors ? 'is-invalid': '',
+                    registerForm.get('password1')?.touched && !registerForm.get('password1')?.errors ? 'is-valid': '',
+                    ]"
+            >
+            <label class="form-label" for="password1Registro">Contraseña</label>
+            @if (registerForm.get("password1")?.touched) {
+                @if (registerForm.get("password1")?.errors?.['required']) {
+                    <div class="form-text text-end text-danger">El campo es obligatorio</div>
+                }
+                @if (registerForm.get("password1")?.errors?.['customPassword']) {
+                    <div class="form-text text-end text-danger">
+                        La contraseña debe de contener al menos una minúscula, una mayúscula y un número
+                    </div>
+                }
+                @if (registerForm.get("password1")?.errors?.['minlength']) {
+                    <div class="form-text text-end text-danger">Longitud minima de 5 caracteres</div>
+                }
+            }
+        </div>
+
+
+        <div class="mb-3 form-floating">
+            <input
+                    formControlName="password2"
+                    type="password"
+                    id="password2Registro"
+                    class="form-control"
+                    [ngClass]="[
+                    registerForm.get('password2')?.touched && registerForm.get('password2')?.errors ? 'is-invalid': '',
+                    registerForm.get('password2')?.touched && !registerForm.get('password2')?.errors ? 'is-valid': '',
+                    ]"
+                    placeholder="******">
+            <label class="form-label" for="password2Registro">Repetir contraseña</label>
+            @if (registerForm.get("password2")?.touched) {
+                @if (registerForm.get("password2")?.errors?.['required']) {
+                    <div class="form-text text-end text-danger">El campo es obligatorio</div>
+                }
+                @if (registerForm.get("password2")?.errors?.['customPassword']) {
+                    <div class="form-text text-end text-danger">
+                        La contraseña debe de contener al menos una minúscula, una mayúscula y un número
+                    </div>
+                }
+                @if (registerForm.get("password2")?.errors?.['minlength']) {
+                    <div class="form-text text-end text-danger">Longitud minima de 5 caracteres</div>
+                }
+            }
+        </div>
+
+
+        <div class="mb-3 form-floating">
+            <input formControlName="nombre" type="text" id="nombreRegister" class="form-control"
+                   placeholder="John">
+            <label class="form-label" for="nombreRegister">Nombre</label>
+        </div>
+        <div class="mb-3 form-floating">
+            <input formControlName="apellidos" type="text" id="apellidosRegister" class="form-control"
+                   placeholder="Doe">
+            <label class="form-label" for="apellidosRegister">Apellidos</label>
+        </div>
+        <div class="mb-3 form-floating">
+                    <textarea formControlName="direccion" id="direccion" class="form-control"
+                              placeholder="Bernardino obregon"></textarea>
+            <label class="form-label" for="direccion">Dirección</label>
+        </div>
+        <div class="mb-3 form-floating">
+            <input formControlName="telefono" type="text" id="phoneRegistro" class="form-control"
+                   placeholder="123456789">
+            <label class="form-label" for="phoneRegistro">Teléfono</label>
+        </div>
+
+
+        <div class="mb-3 form-floating">
+            <input formControlName="edad"
+                   type="number"
+                   id="edadRegistro"
+                   class="form-control"
+                   [ngClass]="[
+                    registerForm.get('edad')?.touched && registerForm.get('edad')?.errors ? 'is-invalid': '',
+                    registerForm.get('edad')?.touched && !registerForm.get('edad')?.errors ? 'is-valid': '',
+                    ]"
+                   placeholder="18"
+            >
+            <label class="form-label" for="edadRegistro">Edad</label>
+            @if (registerForm.get("edad")?.touched) {
+                @if (registerForm.get("edad")?.errors?.["required"]) {
+                    <div class="form-text text-end text-danger">Este campo es obligatorio</div>
+                }
+                @if (registerForm.get("edad")?.errors?.["valueError"]) {
+                    <div class="form-text text-end text-danger">El valor debe de ser un numérico</div>
+                }
+                @if (registerForm.get("edad")?.errors?.["edadError"]) {
+                    <div class="form-text text-end text-danger">La edad debe de estar entre 18 y 65</div>
+                }
+            }
+        </div>
+
+
+        <div class="mb-3 form-floating">
+            <select formControlName="ciudad" class="form-select" id="ciudadRegistro">
+                <option value="" selected>Seleccione una ciudad</option>
+                @for (ciudad of ciudades; track ciudad.slug) {
+                    <option value="{{ciudad.slug}}">{{ ciudad.nombre }}</option>
+                }
+            </select>
+            <label class="form-label" for="ciudadRegistro">Ciudad</label>
+        </div>
+        <div class="mb-3 form-floating">
+            <select formControlName="pais" class="form-select" id="paisRegistro">
+                <option value="" selected>Seleccione una ciudad</option>
+                <option value="ES">España</option>
+                <option value="FR">Francia</option>
+                <option value="EN">Inglaterra</option>
+            </select>
+            <label class="form-label" for="paisRegistro">País</label>
+        </div>
+    </div>
+
+    <div>
+        <button type="submit" class="btn btn-primary d-block text-white py-2 w-100"
+                [disabled]="registerForm.invalid">Finalizar registro
+        </button>
+    </div>
+
+</form>

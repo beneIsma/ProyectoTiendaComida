@@ -1,0 +1,73 @@
+
+.base-container-modal {
+  width: 100%;
+  height: 100dvh;
+  z-index: 999;
+  overlay: auto;
+
+  &, .overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
+
+  .overlay {
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.75);
+  }
+
+  .content-modal.md {
+    max-width: 500px;
+  }
+
+  .content-modal.lg {
+    max-width: 700px;
+  }
+
+  .content-modal.full-screen {
+    height: 90%;
+    overflow: auto;
+  }
+
+  .content-modal {
+    width: 90%;
+    height: auto;
+    background-color: var(--bs-white);
+    padding: 30px 25px;
+    position: relative;
+    z-index: 1000;
+    margin: 120px auto;
+
+    .header {
+
+      h2 {
+        width: 90%;
+        @media (max-width: 576px) {
+          width: 80%;
+        }
+      }
+
+      button[type="button"] {
+        position: absolute;
+        right: 20px;
+        top: 20px;
+      }
+
+    }
+
+    .footer {
+      button[type="button"] {
+        @media (max-width: 576px) {
+          width: 100%;
+          display: block;
+        }
+      }
+    }
+
+  }
+}
+
+

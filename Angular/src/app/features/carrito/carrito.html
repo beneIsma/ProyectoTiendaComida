@@ -1,0 +1,42 @@
+<div class="container-custom">
+
+    <div class="carrito shadow-sm border slide-from-right">
+
+        <button type="button"
+                (click)="closeCarrito.emit()"
+                class="btn btn-danger close-modal p-1 d-flex align-items-center justify-content-center">
+            <i class="bi bi-x-lg fs-6 text-white d-flex align-items-center justify-content-center"></i>
+        </button>
+
+        <div class="content py-4">
+
+            <h2 class="h4 mb-5 border-bottom pb-2 px-3 text-end">Mi carrito</h2>
+
+            <div class="items px-3">
+
+                <div class="item">
+                    <div class="img-container rounded-3">
+                        <img src="http://localhost:8000/media/images/ensalada-cesar.jpg" alt="">
+                    </div>
+                    <div class="content-item">
+                        <p class="small text-truncate">Nombre del producto muy largo </p>
+                        <p class="small fw-bold">15,95€</p>
+                        <p class="small fw-bold">2</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="buttons text-center px-3">
+                <button type="button" class="btn btn-outline-primary d-block w-100">
+                    Finalizar compra
+                </button>
+            </div>
+
+
+        </div>
+
+    </div>
+
+    <div class="overlay" (click)="closeCarrito.emit()"></div>
+</div>

@@ -1,0 +1,22 @@
+<app-header (cartOutput)="toggleCart()"></app-header>
+
+
+<router-outlet></router-outlet>
+
+
+<app-footer></app-footer>
+
+@if (openCart()) {
+    <app-carrito (closeCarrito)="toggleCart()"></app-carrito>
+}
+
+<div class="contador">
+    <button type="button" class="btn btn-primary text-white" (click)="toggleContador()">
+        <i class="bi bi-plus-lg"></i> ContadorService
+    </button>
+</div>
+
+@if (openContador()) {
+    <app-contador-modal (cerrarContador)="toggleContador()"></app-contador-modal>
+}
+

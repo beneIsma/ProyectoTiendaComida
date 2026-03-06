@@ -1,0 +1,24 @@
+form {
+  max-width: 550px;
+  max-height: 700px;
+  overflow: auto;
+
+  .close-btn {
+    position: absolute;
+    right: 7px;
+    top: 7px;
+  }
+
+  display: flex;
+  flex-direction: column;
+
+  > div.content-scroll {
+    flex: 1;
+    overflow: hidden auto;
+    margin-bottom: 25px;
+  }
+}
+
+.btn-sm.active {
+  background-color: var(--bs-primary) !important;
+}

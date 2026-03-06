@@ -1,0 +1,79 @@
+<div id="container" class="slide-in">
+
+    <div class="content py-5" [ngClass]="esLogin ? 'login-content' : ''">
+        @if (esLogin) {
+            <form [formGroup]="formLogin" class="info py-4 px-4 bg-white rounded-3 shadow-sm position-relative"
+                  (ngSubmit)="iniciarSesion()">
+                <button type="button" class="btn btn-danger close-btn" (click)="fnToggleLoginHeader.emit()">
+                    <i class="bi bi-x-lg text-white"></i>
+                </button>
+
+                <div class="d-flex flex-row flex-nowrap align-items-center justify-content-around gap-3 mb-4">
+                    <button type="button" class="btn btn-primary text-white">
+                        Iniciar sesión
+                    </button>
+                    <button type="button" class="btn btn-outline-primary " (click)="cambiarForm(false)">
+                        Registrarme
+                    </button>
+                </div>
+
+                <div class="mb-3">
+                    <h2 class="h4 mb-0 pb-3 border-bottom text-center">Iniciar sesión</h2>
+                </div>
+
+                <div class="d-flex flex-row flex-nowrap align-items-center justify-content-around gap-3 mb-4">
+                    <button
+                            type="button"
+                            class="btn btn-sm"
+                            [ngClass]="[esCorreo ? 'btn-dark' : 'btn-outline-dark']"
+                            (click)="cambiarInput(true)">
+                        Correo electrónico
+                    </button>
+
+                    <button
+                            type="button"
+                            class="btn btn-sm"
+                            [ngClass]="!esCorreo ? 'btn-dark' : 'btn-outline-dark'"
+                            (click)="cambiarInput(false)">
+                        Teléfono
+                    </button>
+
+                </div>
+
+
+                @if (esCorreo) {
+                    <div class="mb-3 form-floating">
+                        <input appAutoFocus
+                               formControlName="email" type="text"
+                               id="inputLogin" class="form-control" placeholder="...@example.com">
+                        <label class="form-label" for="inputLogin">Correo electrónico</label>
+                    </div>
+                } @else {
+                    <div class="mb-3 form-floating">
+                        <input formControlName="telefono" type="text" id="phoneLogin" class="form-control"
+                               placeholder="123456789">
+                        <label class="form-label" for="phoneLogin">Teléfono</label>
+                    </div>
+                }
+
+
+                <div class="mb-3 form-floating">
+                    <input formControlName="password" type="password" id="passwordLogin" class="form-control"
+                           placeholder="******">
+                    <label class="form-label" for="passwordLogin">Contraseña</label>
+                </div>
+                <div>
+                    <button type="submit" class="btn btn-primary d-block text-white py-2 w-100"
+                            [disabled]="formLogin.invalid">Entrar
+                    </button>
+                </div>
+            </form>
+        } @else {
+            <app-register style="width: 100%; max-width: 600px; max-height: 700px;"
+                          (fnToggleLoginHeader)="changeFnToggleLoginHeaderFromRegister()"
+                          (cambiarForm)="cambiarForm($event)"
+            ></app-register>
+        }
+    </div>
+
+</div>

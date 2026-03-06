@@ -1,0 +1,55 @@
+@use './styles/variables';
+@use './styles/typography' as typo;
+@use './styles/bootstrap-custom';
+@use './styles/theme' as th;
+
+@include th.apply-theme();
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background-color: var(--white);
+  color: var(--on-background);
+  font-family: 'Poppins', sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+* {
+  box-sizing: border-box;
+  transition: .25s all;
+}
+
+@keyframes slideRightToLeft {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+
+.slide-in {
+  animation: slideIn .25s ease-in forwards;
+}
+
+.slide-from-right {
+  animation: slideRightToLeft .25s ease forwards;
+}
+
+body:has(.base-container-modal.active) {
+  overflow: hidden !important;
+}
